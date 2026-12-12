@@ -35,27 +35,15 @@ function showImage(index) {
 
 async function loadImages() {
   try {
-    const response = await fetch("images/");
-    if (!response.ok) throw new Error(`Image folder returned ${response.status}`);
+    const response = await fetch("images.json");
+    if (!response.ok) throw new Error(`images.json returned ${response.status}`);
 
-    const directory = new URL("images/", document.baseURI);
-    const listing = new DOMParser().parseFromString(await response.text(), "text/html");
-    images = [...listing.querySelectorAll("a[href]")]
-      .map((link) => new URL(link.getAttribute("href"), response.url))
-      .filter((url) => {
-        const parts = url.pathname.split("/").filter(Boolean);
-        const directoryParts = directory.pathname.split("/").filter(Boolean);
-        return url.origin === directory.origin
-          && url.pathname.startsWith(directory.pathname)
-          && parts.length === directoryParts.length + 1
-          && /\.(avif|gif|jpe?g|png|webp)$/i.test(url.pathname);
-      })
-      .sort((a, b) => a.pathname.localeCompare(b.pathname, undefined, { numeric: true, sensitivity: "base" }))
-      .map((url) => url.href);
+    const names = await response.json();
+    images = names.map((name) => new URL(`images/${encodeURIComponent(name)}`, document.baseURI).href);
 
     showImage(0);
   } catch (error) {
-    console.error("Could not load images from the images folder.", error);
+    console.error("Could not load images.", error);
   }
 }
 
