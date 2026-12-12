@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slideshow</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="slideshow" aria-label="Image slideshow">
+      <section class="stage" aria-live="polite">
+        <button class="arrow previous" type="button" aria-label="Previous image">
+          <img src="icons/IMG_0623.png" alt="" aria-hidden="true">
+        </button>
+        <img class="current-image" alt="" tabindex="0" role="button" aria-pressed="false" aria-label="Focus image">
+        <div class="next-control">
+          <span class="wordmark">unplug</span>
+          <button class="arrow next" type="button" aria-label="Next image">
+            <img src="icons/IMG_0623.png" alt="" aria-hidden="true">
+          </button>
+        </div>
+      </section>
+      <nav class="thumbnails" aria-label="Choose an image"></nav>
+    </main>
+  </body>
+</html>
