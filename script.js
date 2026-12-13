@@ -3,8 +3,13 @@ let thumbs = [];
 const mainImage = document.querySelector(".current-image");
 const thumbnails = document.querySelector(".thumbnails");
 const cache = new Map();    //src -> Promise, keeps the image objects alive
+const SLOTS = 10;                 // visible thumbnails
+const HALF = 4;                   // slots to the left of the current one
+let thumbCenter = null;           // which image the strip was last centered on
 let current = 0;
 let showToken = 0;
+
+function mod(i, n) { return ((i % n) + n) % n; }
 
 function assetUrl(folder, name) {
   return new URL(`${folder}/${encodeURIComponent(name)}`, document.baseURI).href;
@@ -22,11 +27,11 @@ function preload(src) {
 }
 
 function renderThumbs() {
-  const firstVisible = Math.max(0, Math.min(current - 4, images.length - 10));
-  thumbnails.replaceChildren();
+  const n = images.length;
+  const track = document.createElement("div");
+  track.className = "thumb-track";
 
-  thumbs.slice(firstVisible, firstVisible + 10).forEach((src, offset) => {
-    const imageIndex = firstVisible + offset;
+  const makeThumb = (imageIndex) => {
     const button = document.createElement("button");
     button.className = "thumbnail";
     button.type = "button";
@@ -35,11 +40,44 @@ function renderThumbs() {
     button.addEventListener("click", () => showImage(imageIndex));
 
     const image = document.createElement("img");
-    image.src = src;
+    image.src = thumbs[imageIndex];
     image.alt = "";
     button.append(image);
-    thumbnails.append(button);
-  });
+    return button;
+  };
+
+  // Few images: nothing to loop, so just show them all
+  if (n <= SLOTS) {
+    for (let i = 0; i < n; i++) track.append(makeThumb(i));
+    thumbnails.replaceChildren(track);
+    return;
+  }
+
+  // One extra thumbnail on each side, so there is something to slide in
+  for (let o = -HALF - 1; o <= SLOTS - HALF; o++) {
+    track.append(makeThumb(mod(current + o, n)));
+  }
+
+  const rest = "translateX(-10%)";     // hides the left extra thumb (one slot = 10%)
+  track.style.transform = rest;
+  thumbnails.replaceChildren(track);
+
+  // Shortest way around the loop from the previous position
+  let delta = 0;
+  if (thumbCenter !== null) {
+    delta = current - thumbCenter;
+    if (delta > n / 2) delta -= n;
+    if (delta < -n / 2) delta += n;
+    delta = Math.sign(delta);           // jumps still slide one slot
+  }
+  thumbCenter = current;
+
+  if (delta !== 0) {
+    track.animate(
+      [{ transform: `translateX(${-10 + delta * 10}%)` }, { transform: rest }],
+      { duration: 300, easing: "ease" }
+    );
+  }
 }
 
 async function showImage(index) {

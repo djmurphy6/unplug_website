@@ -89,25 +89,41 @@ body {
 .previous img { transform: rotate(180deg); }
 
 .thumbnails {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  grid-auto-rows: 56px;
-  align-items: start;
-  gap: 8px;
   margin-top: 16px;
+  overflow: hidden;            /* hides extra thumbs on each side */
+}
+
+.thumb-track {
+  display: flex;
+  height: 56px;                /* fixed height, prevents layout jumps */
+}
+
+.thumbnail {
+  flex: 0 0 10%;               /* 10 visible slots */
+  height: 100%;
+  padding: 0 4px;              /* this is the gap between thumbs */
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.thumbnail:focus-visible { outline: 2px solid #111; outline-offset: -2px; }
+
+.thumbnail[aria-current="true"] img {
+  outline: 2px solid #111;
+  outline-offset: -2px;
 }
 
 .slideshow.is-focused .thumbnails {
   visibility: hidden;
   pointer-events: none;
-}
-
-.thumbnail {
-  height: auto;
-  padding: 0;
-  border: 2px solid transparent;
-  background: transparent;
-  cursor: pointer;
 }
 
 .thumbnail img { display: block; width: 100%; height: auto; object-fit: contain; }
