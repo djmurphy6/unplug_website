@@ -2,22 +2,27 @@ let images = [];
 let thumbs = [];
 const mainImage = document.querySelector(".current-image");
 const thumbnails = document.querySelector(".thumbnails");
+const cache = new Map();    //src -> Promise, keeps the image objects alive
 let current = 0;
+let showToken = 0;
 
 function assetUrl(folder, name) {
   return new URL(`${folder}/${encodeURIComponent(name)}`, document.baseURI).href;
 }
 
-function showImage(index) {
-  if (images.length === 0) return;
-  current = (index + images.length) % images.length;
-  mainImage.src = images[current];
-  mainImage.alt = `Image ${current + 1} of ${images.length}`;
+function preload(src) {
+  if (!cache.has(src)) {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
+    // decode() resolves once the image is fully downloaded AND decoded
+    cache.set(src, img.decode().then(() => img).catch(() => img));
+  }
+  return cache.get(src);
+}
 
-  const firstVisible = Math.max(
-    0,
-    Math.min(current - 4, images.length - 10),
-  );
+function renderThumbs() {
+  const firstVisible = Math.max(0, Math.min(current - 4, images.length - 10));
   thumbnails.replaceChildren();
 
   thumbs.slice(firstVisible, firstVisible + 10).forEach((src, offset) => {
@@ -35,6 +40,25 @@ function showImage(index) {
     button.append(image);
     thumbnails.append(button);
   });
+}
+
+async function showImage(index) {
+  if (images.length === 0) return;
+  current = (index + images.length) % images.length;
+  const token = ++showToken;
+  const src = images[current];
+
+  await preload(src);                 // old image stays on screen until the new one is ready
+  if (token !== showToken) return;    // you clicked again while waiting, so skip this one
+
+  mainImage.src = src;
+  mainImage.alt = `Image ${current + 1} of ${images.length}`;
+  renderThumbs();
+
+  // warm up the next and previous few images
+  for (const d of [1, 2, 3, -1, -2]) {
+    preload(images[(current + d + images.length) % images.length]);
+  }
 }
 
 async function loadImages() {
