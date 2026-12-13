@@ -86,14 +86,15 @@ async function showImage(index) {
   const token = ++showToken;
   const src = images[current];
 
-  await preload(src);                 // old image stays on screen until the new one is ready
-  if (token !== showToken) return;    // you clicked again while waiting, so skip this one
+  renderThumbs();                     // moved up: the slide starts on click
+
+  await preload(src);
+  if (token !== showToken) return;
 
   mainImage.src = src;
   mainImage.alt = `Image ${current + 1} of ${images.length}`;
-  renderThumbs();
+  // (delete the renderThumbs() call that used to be here)
 
-  // warm up the next and previous few images
   for (const d of [1, 2, 3, -1, -2]) {
     preload(images[(current + d + images.length) % images.length]);
   }

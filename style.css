@@ -89,18 +89,22 @@ body {
 .previous img { transform: rotate(180deg); }
 
 .thumbnails {
+  height: 72px;              /* about the height of a landscape thumbnail */
   margin-top: 16px;
-  overflow: hidden;            /* hides extra thumbs on each side */
+  overflow-x: clip;          /* clips the off-screen thumbs at the sides only */
+  overflow-y: visible;       /* lets tall thumbs hang below the strip */
 }
+
 
 .thumb-track {
   display: flex;
-  height: 56px;                /* fixed height, prevents layout jumps */
+  align-items: flex-start;   /* top-aligned, so portraits grow downward */
+  height: 100%;
+  /* if 100% makes layout jump then use PX */
 }
 
 .thumbnail {
   flex: 0 0 10%;               /* 10 visible slots */
-  height: 100%;
   padding: 0 4px;              /* this is the gap between thumbs */
   border: 0;
   background: transparent;
@@ -109,9 +113,16 @@ body {
 
 .thumbnail img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-width: 100%;      /* never wider than the slot */
+  max-height: 100px;    /* the number to tune: tallest a thumbnail can be */
+  margin: 0 auto;       /* centers narrower portraits in their slot */
+}
+
+.thumbnail.portrait img {
+  width: 80%;        /* 20% smaller; height follows automatically */
+  margin: 0 auto;    /* centers it in its slot */
 }
 
 .thumbnail:focus-visible { outline: 2px solid #111; outline-offset: -2px; }
@@ -126,15 +137,12 @@ body {
   pointer-events: none;
 }
 
-.thumbnail img { display: block; width: 100%; height: auto; object-fit: contain; }
-.thumbnail[aria-current="true"] { border-color: #111; }
 
 @media (max-width: 500px) {
   .slideshow { padding: 12px; }
   .stage { height: min(44dvh, calc(100dvh - 210px)); }
   .stage { grid-template-columns: 48px minmax(0, 1fr) 48px; column-gap: 8px; }
   .arrow { width: 48px; height: 48px; }
-  .thumbnails { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 }
 
 @media (max-height: 500px) {
