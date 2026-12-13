@@ -91,6 +91,7 @@ body {
 .thumbnails {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-auto-rows: 56px;
   align-items: start;
   gap: 8px;
   margin-top: 16px;
