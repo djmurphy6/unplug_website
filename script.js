@@ -1,7 +1,12 @@
 let images = [];
+let thumbs = [];
 const mainImage = document.querySelector(".current-image");
 const thumbnails = document.querySelector(".thumbnails");
 let current = 0;
+
+function assetUrl(folder, name) {
+  return new URL(`${folder}/${encodeURIComponent(name)}`, document.baseURI).href;
+}
 
 function showImage(index) {
   if (images.length === 0) return;
@@ -15,7 +20,7 @@ function showImage(index) {
   );
   thumbnails.replaceChildren();
 
-  images.slice(firstVisible, firstVisible + 10).forEach((src, offset) => {
+  thumbs.slice(firstVisible, firstVisible + 10).forEach((src, offset) => {
     const imageIndex = firstVisible + offset;
     const button = document.createElement("button");
     button.className = "thumbnail";
@@ -27,7 +32,6 @@ function showImage(index) {
     const image = document.createElement("img");
     image.src = src;
     image.alt = "";
-    image.loading = "lazy";
     button.append(image);
     thumbnails.append(button);
   });
@@ -39,7 +43,12 @@ async function loadImages() {
     if (!response.ok) throw new Error(`images.json returned ${response.status}`);
 
     const names = await response.json();
-    images = names.map((name) => new URL(`images/${encodeURIComponent(name)}`, document.baseURI).href);
+    images = names.map((name) => assetUrl("images", name));
+    thumbs = names.map((name) => assetUrl("images/thumbs", name));
+    thumbs.forEach((src) => {
+      const image = new Image();
+      image.src = src;
+    });
 
     showImage(0);
   } catch (error) {
