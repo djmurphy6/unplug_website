@@ -1,8 +1,13 @@
-:root { color-scheme: light; }
+:root {
+  color-scheme: light;
+}
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html, body {
+html,
+body {
   min-height: 100%;
   margin: 0;
   background: #fff;
@@ -16,7 +21,9 @@ body {
   font-family: system-ui, sans-serif;
 }
 
-.site-header { width: 100%; }
+.site-header {
+  width: 100%;
+}
 
 .site-header img {
   display: block;
@@ -32,7 +39,7 @@ body {
 
 .stage {
   display: grid;
-  grid-template-columns: 48px minmax(0, .69fr) 48px;
+  grid-template-columns: 48px minmax(0, 0.69fr) 48px;
   grid-template-rows: minmax(0, 1fr);
   height: min(52dvh, calc(100dvh - 250px), 520px);
   place-items: center;
@@ -61,7 +68,9 @@ body {
   pointer-events: none;
 }
 
-.slideshow.is-focused .wordmark { visibility: hidden; }
+.slideshow.is-focused .wordmark {
+  visibility: hidden;
+}
 
 .arrow {
   display: grid;
@@ -82,6 +91,46 @@ body {
   place-items: center;
 }
 
+.site-nav {
+  position: fixed;
+  top: 140px; /* below your header image; adjust to taste */
+  right: 69px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* new: right-aligns the text so the edges line up */
+  gap: 10px;
+  z-index: 5;
+  text-decoration: none;
+}
+
+.site-nav a {
+  color: #111;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  opacity: 0.7;
+}
+/* .site-nav a[aria-current="page"] { text-decoration: underline; } */
+.site-nav a:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+/* On narrower screens the left margin is too small, so lay it out as a row on top */
+@media (max-width: 1000px) {
+  .site-nav {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+    padding: 12px;
+  }
+}
+
 .wordmark {
   position: absolute;
   top: calc(100px);
@@ -96,28 +145,38 @@ body {
   cursor: pointer;
 }
 
-.arrow:focus-visible, .thumbnail:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
-.arrow img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-.previous img { transform: rotate(180deg); }
-
-.thumbnails {
-  height: 72px;              /* about the height of a landscape thumbnail */
-  margin-top: 16px;
-  overflow-x: clip;          /* clips the off-screen thumbs at the sides only */
-  overflow-y: visible;       /* lets tall thumbs hang below the strip */
+.arrow:focus-visible,
+.thumbnail:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+.arrow img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.previous img {
+  transform: rotate(180deg);
 }
 
+.thumbnails {
+  height: 72px; /* about the height of a landscape thumbnail */
+  margin-top: 16px;
+  overflow-x: clip; /* clips the off-screen thumbs at the sides only */
+  overflow-y: visible; /* lets tall thumbs hang below the strip */
+}
 
 .thumb-track {
   display: flex;
-  align-items: flex-start;   /* top-aligned, so portraits grow downward */
+  align-items: flex-start; /* top-aligned, so portraits grow downward */
   height: 100%;
   /* if 100% makes layout jump then use PX */
 }
 
 .thumbnail {
-  flex: 0 0 10%;               /* 10 visible slots */
-  padding: 0 4px;              /* this is the gap between thumbs */
+  flex: 0 0 10%; /* 10 visible slots */
+  padding: 0 4px; /* this is the gap between thumbs */
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -127,17 +186,20 @@ body {
   display: block;
   width: auto;
   height: auto;
-  max-width: 100%;      /* never wider than the slot */
-  max-height: 100px;    /* the number to tune: tallest a thumbnail can be */
-  margin: 0 auto;       /* centers narrower portraits in their slot */
+  max-width: 100%; /* never wider than the slot */
+  max-height: 100px; /* the number to tune: tallest a thumbnail can be */
+  margin: 0 auto; /* centers narrower portraits in their slot */
 }
 
 .thumbnail.portrait img {
-  width: 80%;        /* 20% smaller; height follows automatically */
-  margin: 0 auto;    /* centers it in its slot */
+  width: 80%; /* 20% smaller; height follows automatically */
+  margin: 0 auto; /* centers it in its slot */
 }
 
-.thumbnail:focus-visible { outline: 2px solid #111; outline-offset: -2px; }
+.thumbnail:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: -2px;
+}
 
 .thumbnail[aria-current="true"] img {
   outline: 2px solid #111;
@@ -149,15 +211,28 @@ body {
   pointer-events: none;
 }
 
-
 @media (max-width: 500px) {
-  .slideshow { padding: 12px; }
-  .stage { height: min(44dvh, calc(100dvh - 210px)); }
-  .stage { grid-template-columns: 48px minmax(0, 1fr) 48px; column-gap: 8px; }
-  .arrow { width: 48px; height: 48px; }
+  .slideshow {
+    padding: 12px;
+  }
+  .stage {
+    height: min(44dvh, calc(100dvh - 210px));
+  }
+  .stage {
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    column-gap: 8px;
+  }
+  .arrow {
+    width: 48px;
+    height: 48px;
+  }
 }
 
 @media (max-height: 500px) {
-  .stage { height: min(40dvh, calc(100dvh - 180px)); }
-  .thumbnails { margin-top: 10px; }
+  .stage {
+    height: min(40dvh, calc(100dvh - 180px));
+  }
+  .thumbnails {
+    margin-top: 10px;
+  }
 }

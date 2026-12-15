@@ -1,5 +1,27 @@
 {
   "dependencies": {
     "sharp": "^0.35.6"
-  }
+  },
+  "name": "unplug_website",
+  "version": "1.0.0",
+  "description": "unplug website",
+  "main": "script.js",
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/djmurphy6/unplug_website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/djmurphy6/unplug_website/issues"
+  },
+  "homepage": "https://github.com/djmurphy6/unplug_website#readme"
 }

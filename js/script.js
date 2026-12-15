@@ -2,17 +2,20 @@ let images = [];
 let thumbs = [];
 const mainImage = document.querySelector(".current-image");
 const thumbnails = document.querySelector(".thumbnails");
-const cache = new Map();    //src -> Promise, keeps the image objects alive
-const SLOTS = 10;                 // visible thumbnails
-const HALF = 4;                   // slots to the left of the current one
-let thumbCenter = null;           // which image the strip was last centered on
+const cache = new Map(); //src -> Promise, keeps the image objects alive
+const SLOTS = 10; // visible thumbnails
+const HALF = 4; // slots to the left of the current one
+let thumbCenter = null; // which image the strip was last centered on
 let current = 0;
 let showToken = 0;
 
-function mod(i, n) { return ((i % n) + n) % n; }
+function mod(i, n) {
+  return ((i % n) + n) % n;
+}
 
 function assetUrl(folder, name) {
-  return new URL(`${folder}/${encodeURIComponent(name)}`, document.baseURI).href;
+  return new URL(`${folder}/${encodeURIComponent(name)}`, document.baseURI)
+    .href;
 }
 
 function preload(src) {
@@ -21,7 +24,13 @@ function preload(src) {
     img.decoding = "async";
     img.src = src;
     // decode() resolves once the image is fully downloaded AND decoded
-    cache.set(src, img.decode().then(() => img).catch(() => img));
+    cache.set(
+      src,
+      img
+        .decode()
+        .then(() => img)
+        .catch(() => img),
+    );
   }
   return cache.get(src);
 }
@@ -36,7 +45,10 @@ function renderThumbs() {
     button.className = "thumbnail";
     button.type = "button";
     button.setAttribute("aria-label", `Show image ${imageIndex + 1}`);
-    button.setAttribute("aria-current", imageIndex === current ? "true" : "false");
+    button.setAttribute(
+      "aria-current",
+      imageIndex === current ? "true" : "false",
+    );
     button.addEventListener("click", () => showImage(imageIndex));
 
     const image = document.createElement("img");
@@ -58,7 +70,7 @@ function renderThumbs() {
     track.append(makeThumb(mod(current + o, n)));
   }
 
-  const rest = "translateX(-10%)";     // hides the left extra thumb (one slot = 10%)
+  const rest = "translateX(-10%)"; // hides the left extra thumb (one slot = 10%)
   track.style.transform = rest;
   thumbnails.replaceChildren(track);
 
@@ -68,14 +80,14 @@ function renderThumbs() {
     delta = current - thumbCenter;
     if (delta > n / 2) delta -= n;
     if (delta < -n / 2) delta += n;
-    delta = Math.sign(delta);           // jumps still slide one slot
+    delta = Math.sign(delta); // jumps still slide one slot
   }
   thumbCenter = current;
 
   if (delta !== 0) {
     track.animate(
       [{ transform: `translateX(${-10 + delta * 10}%)` }, { transform: rest }],
-      { duration: 300, easing: "ease" }
+      { duration: 300, easing: "ease" },
     );
   }
 }
@@ -86,7 +98,7 @@ async function showImage(index) {
   const token = ++showToken;
   const src = images[current];
 
-  renderThumbs();                     // moved up: the slide starts on click
+  renderThumbs(); // moved up: the slide starts on click
 
   await preload(src);
   if (token !== showToken) return;
@@ -103,7 +115,8 @@ async function showImage(index) {
 async function loadImages() {
   try {
     const response = await fetch("images.json");
-    if (!response.ok) throw new Error(`images.json returned ${response.status}`);
+    if (!response.ok)
+      throw new Error(`images.json returned ${response.status}`);
 
     const names = await response.json();
     images = names.map((name) => assetUrl("images", name));
@@ -119,8 +132,12 @@ async function loadImages() {
   }
 }
 
-document.querySelector(".previous").addEventListener("click", () => showImage(current - 1));
-document.querySelector(".next").addEventListener("click", () => showImage(current + 1));
+document
+  .querySelector(".previous")
+  .addEventListener("click", () => showImage(current - 1));
+document
+  .querySelector(".next")
+  .addEventListener("click", () => showImage(current + 1));
 const slideshow = document.querySelector(".slideshow");
 
 function toggleFocus() {

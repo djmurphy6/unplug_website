@@ -1,0 +1,13 @@
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.gallery img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}

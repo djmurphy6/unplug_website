@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>blog | unplug</title>
+    <link rel="icon" type="image/png" href="icons/favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="nav.css" />
+    <link rel="stylesheet" href="blog.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #fff;
+      }
+      body {
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: #111;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 48px 20px;
+      }
+      article {
+        margin-bottom: 56px;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 0 4px;
+      }
+      time {
+        color: #777;
+        font-size: 14px;
+      }
+      p {
+        margin: 12px 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="index.html" aria-current="page">photos</a>
+      <a
+        href="https://youtu.be/6p8rgFC5y2I?si=-Awj2kA31NbAM1BW"
+        target="_blank"
+        rel="noopener"
+        >video</a
+      >
+      <a href="blog.html">blog</a>
+    </nav>
+
+    <main>
+      <article>
+        <h1>Bikepacking</h1>
+        <time datetime="2026-12-14">December 14, 2026</time>
+        <p>Bikepacking.</p>
+        <div
+          class="gallery"
+          data-folder="blog_pictures/article1"
+          data-json="blog_images.json"
+        ></div>
+      </article>
+    </main>
+
+    <script>
+      document
+        .querySelectorAll(".gallery[data-json]")
+        .forEach(async (gallery) => {
+          try {
+            const response = await fetch(gallery.dataset.json);
+            if (!response.ok)
+              throw new Error(
+                `${gallery.dataset.json} returned ${response.status}`,
+              );
+
+            const names = await response.json();
+            for (const name of names) {
+              const img = document.createElement("img");
+              img.src = `${gallery.dataset.folder}/${encodeURIComponent(name)}`;
+              img.alt = "";
+              img.loading = "lazy";
+              gallery.append(img);
+            }
+          } catch (error) {
+            console.error("Could not load gallery.", error);
+          }
+        });
+    </script>
+  </body>
+</html>
