@@ -8,6 +8,11 @@ const HALF = 4; // slots to the left of the current one
 let thumbCenter = null; // which image the strip was last centered on
 let current = 0;
 let showToken = 0;
+let fileNames = [];
+let info = new Map();
+const dateEl = document.querySelector(".photo-date");
+const locationEl = document.querySelector(".photo-location");
+const infoBox = document.querySelector(".photo-info");
 
 function mod(i, n) {
   return ((i % n) + n) % n;
@@ -58,6 +63,25 @@ function renderThumbs() {
     return button;
   };
 
+  function placeInfo() {
+    const { offsetLeft, offsetTop, offsetWidth: w, offsetHeight: h } = mainImage;
+    const nw = mainImage.naturalWidth;
+    const nh = mainImage.naturalHeight;
+    if (!nw) return;
+
+    // size of the visible photo once zoomed (1.04 matches your focus scale)
+    const fit = Math.min(w / nw, h / nh) * 1.04;
+    const pw = nw * fit;
+    const ph = nh * fit;
+
+    infoBox.style.left = `${offsetLeft + w / 2 - pw / 2}px`;
+    infoBox.style.width = `${pw}px`;
+    infoBox.style.top = `${offsetTop + h / 2 + ph / 2 + 12}px`; // 12px gap under the photo
+  }
+
+  mainImage.addEventListener("load", placeInfo);
+  window.addEventListener("resize", placeInfo);
+
   // Few images: nothing to loop, so just show them all
   if (n <= SLOTS) {
     for (let i = 0; i < n; i++) track.append(makeThumb(i));
@@ -92,6 +116,31 @@ function renderThumbs() {
   }
 }
 
+async function loadInfo() {
+  try {
+    const response = await fetch("info.json");
+    if (!response.ok) throw new Error(`info.json returned ${response.status}`);
+    const list = await response.json();
+    info = new Map(list.map((entry) => [entry.photo, entry]));
+  } catch (error) {
+    console.error("Could not load photo info.", error);
+  }
+}
+
+function renderInfo() {
+  const entry = info.get(fileNames[current]);
+  if (!entry) {
+    dateEl.textContent = "";
+    locationEl.textContent = "";
+    return;
+  }
+  const date = new Date(`${entry.date}T00:00:00`);
+  dateEl.textContent = isNaN(date)
+    ? entry.date
+    : date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+  locationEl.textContent = entry.location || "";
+}
+
 async function showImage(index) {
   if (images.length === 0) return;
   current = (index + images.length) % images.length;
@@ -105,7 +154,7 @@ async function showImage(index) {
 
   mainImage.src = src;
   mainImage.alt = `Image ${current + 1} of ${images.length}`;
-  // (delete the renderThumbs() call that used to be here)
+  renderInfo();
 
   for (const d of [1, 2, 3, -1, -2]) {
     preload(images[(current + d + images.length) % images.length]);
@@ -119,13 +168,16 @@ async function loadImages() {
       throw new Error(`images.json returned ${response.status}`);
 
     const names = await response.json();
+    fileNames = names;
     images = names.map((name) => assetUrl("images", name));
     thumbs = names.map((name) => assetUrl("images/thumbs", name));
-    thumbs.forEach((src) => {
+    thumbKeep = thumbs.map((src) => {
       const image = new Image();
       image.src = src;
+      return image;
     });
 
+    await loadInfo();
     showImage(0);
   } catch (error) {
     console.error("Could not load images.", error);

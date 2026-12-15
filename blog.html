@@ -83,10 +83,10 @@
               const rand = (min, max) => min + Math.random() * (max - min);
               img.src = `${gallery.dataset.folder}/${encodeURIComponent(name)}`;
               img.alt = "";
-              img.style.width = `${rand(120, 240)}px`;           /* different sizes */
-                img.style.marginTop = `${rand(0, 40)}px`;           /* uneven vertical stagger */
-                img.style.marginLeft = `${rand(0, 30)}px`;          /* uneven horizontal gaps */
-                img.style.transform = `rotate(${rand(-3, 3)}deg)`;  /* slight tilt */
+              img.style.width = `${rand(120, 240)}px`; /* different sizes */
+              img.style.marginTop = `${rand(0, 40)}px`; /* uneven vertical stagger */
+              img.style.marginLeft = `${rand(0, 30)}px`; /* uneven horizontal gaps */
+              img.style.transform = `rotate(${rand(-3, 3)}deg)`; /* slight tilt */
               img.loading = "lazy";
               gallery.append(img);
             }
