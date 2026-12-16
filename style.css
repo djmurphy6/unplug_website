@@ -225,8 +225,8 @@ body {
   justify-content: space-between; /* date left, location right */
   gap: 16px;
   color: #111;
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 14px;
+  font-family: serif;
+  font-size: 16px;
   line-height: 20px;
   opacity: 0;
   pointer-events: none;
