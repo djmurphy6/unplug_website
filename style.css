@@ -257,7 +257,7 @@ body:has(.slideshow.is-focused) .site-nav {
   }
 
   .site-nav {
-    top: 150px;
+    top: 100px;
     right: 16px;
   }
 }
