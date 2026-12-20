@@ -17,7 +17,7 @@ body {
   display: grid;
   grid-template-rows: auto 1fr;
   min-height: 100dvh;
-  place-items: center;
+  place-items: start center;
   font-family: system-ui, sans-serif;
 }
 
@@ -35,6 +35,7 @@ body {
 .slideshow {
   width: min(100%, 1200px);
   padding: clamp(10px, 2vw, 20px);
+  margin-top: 200px;
 }
 
 .stage {
@@ -91,6 +92,9 @@ body {
   place-items: center;
 }
 
+.menu-btn { display: none; }
+
+
 .site-nav {
   position: fixed;
   top: 140px; /* below your header image; adjust to taste */
@@ -120,16 +124,6 @@ body {
   outline-offset: 3px;
 }
 
-/* On narrower screens the left margin is too small, so lay it out as a row on top */
-@media (max-width: 1000px) {
-  .site-nav {
-    position: static;
-    flex-direction: row;
-    justify-content: center;
-    gap: 20px;
-    padding: 12px;
-  }
-}
 
 .wordmark {
   position: absolute;
@@ -260,6 +254,11 @@ body:has(.slideshow.is-focused) .site-nav {
   .arrow {
     width: 48px;
     height: 48px;
+  }
+
+  .site-nav {
+    top: 150px;
+    right: 16px;
   }
 }
 
