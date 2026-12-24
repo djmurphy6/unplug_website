@@ -168,6 +168,18 @@ async function loadImages() {
       throw new Error(`images.json returned ${response.status}`);
 
     const names = await response.json();
+
+    // use the visitor's saved order, if they have one
+    let saved = [];
+    try {
+      saved = JSON.parse(localStorage.getItem("photoOrder")) || [];
+    } catch {}
+    const rank = (name) => {
+      const i = saved.indexOf(name);
+      return i === -1 ? saved.length : i; // new photos go at the end
+    };
+    names.sort((a, b) => rank(a) - rank(b));
+
     fileNames = names;
     images = names.map((name) => assetUrl("images", name));
     thumbs = names.map((name) => assetUrl("images/thumbs", name));

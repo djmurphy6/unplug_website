@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>unplug</title>
+    <link rel="icon" type="image/png" href="icons/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css" />
+    <script src="js/script.js" defer></script>
+    <link rel="stylesheet" href="nav.css" />
+    <style>
+    body { margin: 0; background: #fff; }
+    #grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 40px 100px;
+    }
+    #grid img { height: 120px; cursor: grab; -webkit-touch-callout: none; }
+    #save {
+        display: block;
+        margin: 0 auto 40px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #000;
+        font: 12px Helvetica, Arial, sans-serif;
+        cursor: pointer;
+    }
+    </style>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Pages">
+    <a href="index.html">photos</a>
+    <a href="http://www.youtube.com/@2-2-2-Z" target="_blank" rel="noopener">video</a>
+    <a href="blog.html">blog</a>
+    <a href="reorder.html">order</a>
+    </nav>
+    <main id="grid"></main>
+    <button id="save" type="button">save json</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+    <script>
+    const JSON_FILE = "images.json";
+    const FOLDER = "images/thumbs/";
+
+    const grid = document.querySelector("#grid");
+
+    // works with ["a.jpg"] or [{ "name": "a.jpg" }]
+    const nameOf = (item) =>
+        typeof item === "string" ? item : item.src || item.name || item.file || item.filename;
+
+    const KEY = "photoOrder";
+    let data, list;
+
+    function savedOrder() {
+        try {
+        return JSON.parse(localStorage.getItem(KEY)) || [];
+        } catch {
+        return [];
+        }
+    }
+
+    // the current thumbnail order, in the same shape as your JSON items
+    const currentList = () => [...grid.children].map((img) => list[img.dataset.i]);
+
+    function remember() {
+        try {
+        localStorage.setItem(KEY, JSON.stringify(currentList().map(nameOf)));
+        } catch {}
+    }
+
+    async function load() {
+        const res = await fetch(JSON_FILE, { cache: "no-store" });
+        data = await res.json();
+        list = Array.isArray(data) ? data : Object.values(data).find(Array.isArray);
+
+        // visitor's order first; photos you add later go at the end
+        const saved = savedOrder();
+        const rank = (item) => {
+        const i = saved.indexOf(nameOf(item));
+        return i === -1 ? saved.length : i;
+        };
+
+        const images = list.map((item, i) => {
+        const img = document.createElement("img");
+        const name = nameOf(item);
+        img.src = FOLDER + encodeURIComponent(name);
+        img.alt = name;
+        img.dataset.i = i;
+        return { img, rank: rank(item) };
+        });
+        images.sort((x, y) => x.rank - y.rank);
+        grid.append(...images.map((x) => x.img));
+
+        new Sortable(grid, { animation: 150, onEnd: remember });
+    }
+
+    document.querySelector("#save").onclick = () => {
+        if (!list) return;
+        const sorted = currentList();
+        const out = Array.isArray(data)
+        ? sorted
+        : Object.fromEntries(
+            Object.entries(data).map(([k, v]) => [k, v === list ? sorted : v]),
+            );
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(
+        new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json" }),
+        );
+        link.download = JSON_FILE.split("/").pop();
+        link.click();
+    };
+
+    load();
+    </script>
+</body>
+</html>
