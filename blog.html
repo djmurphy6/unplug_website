@@ -23,13 +23,74 @@
         >video</a
       >
       <a href="blog.html">blog</a>
+      <a href="reorder.html"> order</a>
     </nav>
 
     <main>
       <article>
-        <h1>Bikepacking</h1>
+        <h1>Excerpts from bikepacking</h1>
         <time datetime="2026-12-14">December 14, 2026</time>
-        <p>Bikepacking.</p>
+        <p>
+          We had planned to meet at the Union City Bart station. I would leave my car, and we would be on bikes from there.  By the time I got there, it was 4:30. At 4:58, we were still at our cars. The train left at 5:00. I threw everything that wasn't on my bike back in my car and locked it. We pedalled across the lot towards the platform. I dropped a banana, went back for it, then fumbled for my card to get through the turnstile. The train was already there. We made it on just in time. 4 stops to Oakland, and then we rode to the Amtrak station and got on the Gold Runner.
+        </p>
+        
+        
+        <p>
+          I had never been to Merced. It was surprisingly nice, at least at night. Made our way onto a road that ran along a creek. It was a warm night. It felt good to be pedalling. The road made its way out of town, and we were quickly in farmland. After a smooth hour or so, we made a wrong turn and saw gates and private property signs. Our best option was to ride on the highway for a bit. Cars and trucks flew by every so often. Soon we were tired, found a tree near the road, and tried to set up hammocks. The tree was covered in some rather large ants, so instead we rode a bit further and slept in the town of Catheys Valley, on the ground behind a small business park.
+        </p>
+        
+        <p>
+          The morning was beautiful, I woke up to the sunrise and went back to sleep for a bit. The only restaurant in town was closed. Google maps showed a bed and breakfast a few miles down the road, so we headed for that. Not sure what to expect, we rolled up to this incredible looking estate. I curiously walked behind Dylan into a Mexican-style courtyard where there was a turtle swimming in a big tank. An older lady opened the door after we knocked, and we explained our situation. She went to talk to her husband; it turned out they were the owners, and they came back to invite us in for breakfast. Incredibly nice people. They asked us about our plans, and we told them. They made us eggs, toast, granola & yogurt with fruit. We gave them all of our small bills, 11 dollars, and thanked them.
+        </p>
+
+        <p>
+          We continued on, eventually making it to a pretty steep grade. I honestly enjoyed the climb, and definitely the descent, which led us to another highway by way of a windy dirt shortcut. We took a break in a mostly abandoned town and ate some cake that the old couple had given us. After some more climbing, we reached a long, winding descent. This one was bittersweet. I knew what was to come.
+        </p>
+
+        <p>
+          The Yosemite Valley Railroad grade was an abandoned railroad project that was to make its way up to the valley along the Merced River, which we would now follow until we reached the valley. <code> &nbsp </code>
+        </p>
+
+        <img
+          src="blog_pictures/article1/yos_sketc_cropped.jpeg"
+          alt="A sketch of dylan under a sprawling tree"
+          loading="eager"
+        />
+
+        <div class="poem">
+          <p>
+            we pedal on, carrying our clothes and beds <br />
+            drift, scramble across logs and sand <br />
+            not long after making it to the top <br />
+            we are dragged back down
+          </p>
+
+          <p>
+            the speed is just right <br />
+            comforted by the constant movement <br />
+            but focused on every detail
+          </p>
+
+          <p>
+            flat tire 
+          </p>
+
+          <p>
+            certain moments stay with us <br />
+            persist as we turn
+          </p>
+
+          <p>
+            there is no better place than under this tree
+          </p>
+
+          <p>
+            towns are left behind <br />
+            but here we are to find them again
+          </p>
+        
+        </div>
+
         <div
           class="gallery"
           data-folder="blog_pictures/article1"
@@ -37,35 +98,5 @@
         ></div>
       </article>
     </main>
-
-    <script>
-      document
-        .querySelectorAll(".gallery[data-json]")
-        .forEach(async (gallery) => {
-          try {
-            const response = await fetch(gallery.dataset.json);
-            if (!response.ok)
-              throw new Error(
-                `${gallery.dataset.json} returned ${response.status}`,
-              );
-
-            const names = await response.json();
-            for (const name of names) {
-              const img = document.createElement("img");
-              const rand = (min, max) => min + Math.random() * (max - min);
-              img.src = `${gallery.dataset.folder}/${encodeURIComponent(name)}`;
-              img.alt = "";
-              img.style.width = `${rand(120, 240)}px`; /* different sizes */
-              img.style.marginTop = `${rand(0, 40)}px`; /* uneven vertical stagger */
-              img.style.marginLeft = `${rand(0, 30)}px`; /* uneven horizontal gaps */
-              img.style.transform = `rotate(${rand(-3, 3)}deg)`; /* slight tilt */
-              img.loading = "lazy";
-              gallery.append(img);
-            }
-          } catch (error) {
-            console.error("Could not load gallery.", error);
-          }
-        });
-    </script>
   </body>
 </html>

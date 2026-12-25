@@ -12,6 +12,11 @@
   max-width: 100%;
 }
 
+.poem {
+    margin-top: 40px;
+    padding-left: 24px;
+}
+
 body {
     margin: 0;
     background: #fff;
@@ -30,6 +35,14 @@ main {
 article {
     margin-bottom: 56px;
 }
+
+article img {
+    display: block;
+    width: 75%;        /* 60% of the column; height scales automatically */
+    height: auto;
+    margin: 24px 0;
+}
+
 h1 {
     font-size: 16px;
     margin: 0 0 4px;
