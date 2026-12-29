@@ -10,27 +10,30 @@
       body {
         height: 100%;
         margin: 0;
-        background: #ffffff;
+        background: #000; /* shows while the video loads */
       }
-      body {
-        display: grid;
-        place-items: center;
-      }
-      iframe {
-        width: min(90vw, 1000px); /* the size knob: lower 640 for smaller */
-        aspect-ratio: 16 / 9;
-        border: 0;
+
+      .bg-video {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* fills the screen at any size, cropping the edges as needed */
+        object-position: center; /* which part of the frame stays visible, e.g. "center top" */
       }
 
       .wordmark {
         position: fixed;
-        top: 400px;
-        left: 240px;
+        top: 20px;
+        right: 24px;
+        z-index: 1;
         color: #000000;
         font-family: Helvetica, Arial, sans-serif;
+        opacity: 25%;
         font-size: 16px;
         line-height: 20px;
         text-decoration: none;
+        text-shadow: 0 0 8px rgba(0, 0, 0, 0.5); /* keeps it readable over light footage */
       }
       .wordmark:hover {
         opacity: 0.7;
@@ -42,14 +45,27 @@
     </style>
   </head>
   <body>
-    <!-- <a class="wordmark" href="index.html">unplug</a> -->
-    <iframe
-      src="https://www.youtube-nocookie.com/embed/6p8rgFC5y2I?rel=0&iv_load_policy=3&color=white&playsinline=1"
-      title="unplug"
-      frameborder="0"
-      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen
-    ></iframe>
+    <video
+      class="bg-video"
+      id="bg"
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="videos/loop-poster.jpg"
+    >
+      <source src="videos/loop.mp4" type="video/mp4" />
+    </video>
+
+    <a class="wordmark" href="index.html" aria-label="unplug, back to photos">unplug</a>
+
+    <script>
+      // Autoplay unless the visitor has asked their device to reduce motion;
+      // in that case the poster image stays on screen instead.
+      const video = document.getElementById("bg");
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        video.play().catch(() => {});
+      }
+    </script>
   </body>
 </html>
