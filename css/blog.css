@@ -28,6 +28,8 @@ body {
     font-size: 16px;
     line-height: 1.6;
     color: #111;
+    margin-top: 24px;
+    margin-bottom: 24px;
 }
 
 
@@ -44,7 +46,7 @@ article img {
     display: block;
     width: 75%;        /* 60% of the column; height scales automatically */
     height: auto;
-    margin: 24px 40px;
+    margin: 25px 40px;
 }
 
 article.img.xs { width: 10%; }
@@ -59,11 +61,14 @@ article img.left   { margin-left: auto;    margin-right: auto; padding-left: 40p
 article img.center { margin-left: auto; margin-right: auto; }
 article img.right  { margin-left: auto; margin-right: 40; }
 
+article img.space1 { margin-top: 45px; margin-bottom: 45px; }
+article img.space2 { margin-top: 25px; margin-bottom: 5px; }
+
 .pair {
   display: flex;
   align-items: flex-start;   /* stops the browser stretching one photo to match the other's height */
   gap: 0px;
-  margin: 24px 0;
+  margin: 0px 0;
 }
 
 .pair img {
@@ -74,17 +79,32 @@ article img.right  { margin-left: auto; margin-right: 40; }
 }
 
 h1 {
-    font-size: 16px;
-    margin: 0 0 4px;
-    font-family: Helvetica, sans-serif;
-    font-family: bold;
-    text-transform: uppercase;
-    letter-spacing: -0.05em;
+    font-size: 27px;
+    margin: 0 0 0px;
+    font-family: "Special Elite";
+    /*text-transform: uppercase;*/
+    letter-spacing: 0em;
+
 }
+
+h2 {
+    font-size: 20px;
+    margin-top: 10px;
+    font-family: "Special Elite";
+}
+
+.special-elite-regular {
+  font-family: "Special Elite", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
 time {
     color: #777;
     font-size: 14px;
-    font-family: 'Times New Roman', Times, serif;
+    font-family: "Special Elite";
+    margin: 40px, 40px;
 }
 p {
     margin: 12px 0 0;
