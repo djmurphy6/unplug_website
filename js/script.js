@@ -14,6 +14,13 @@ const dateEl = document.querySelector(".photo-date");
 const locationEl = document.querySelector(".photo-location");
 const infoBox = document.querySelector(".photo-info");
 
+// for "unplug" dragging
+const wordmark = document.querySelector(".wordmark");
+let dx = 0;
+let dy = 0;
+let drag = null;
+let wasDragged = false;
+
 function mod(i, n) {
   return ((i % n) + n) % n;
 }
@@ -229,3 +236,35 @@ document.addEventListener("keydown", (event) => {
 });
 
 loadImages();
+
+wordmark.addEventListener("pointerdown", (event) => {
+  wasDragged = false;
+  drag = { x: event.clientX, y: event.clientY, baseX: dx, baseY: dy };
+  wordmark.setPointerCapture(event.pointerId); // keeps events coming even if the pointer leaves the text
+});
+
+wordmark.addEventListener("pointermove", (event) => {
+  if (!drag) return;
+  const moveX = event.clientX - drag.x;
+  const moveY = event.clientY - drag.y;
+  if (!wasDragged && Math.hypot(moveX, moveY) < 4) return; // tiny wobble still counts as a click
+  wasDragged = true;
+  wordmark.classList.add("dragging");
+  dx = drag.baseX + moveX;
+  dy = drag.baseY + moveY;
+  wordmark.style.setProperty("--dx", `${dx}px`);
+  wordmark.style.setProperty("--dy", `${dy}px`);
+});
+
+function endDrag() {
+  drag = null;
+  wordmark.classList.remove("dragging");
+}
+wordmark.addEventListener("pointerup", endDrag);
+wordmark.addEventListener("pointercancel", endDrag);
+
+// If it was a drag, don't follow the link
+wordmark.addEventListener("click", (event) => {
+  if (wasDragged) event.preventDefault();
+  wasDragged = false;
+});
