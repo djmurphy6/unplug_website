@@ -240,6 +240,8 @@ loadImages();
 wordmark.addEventListener("pointerdown", (event) => {
   wasDragged = false;
   drag = { x: event.clientX, y: event.clientY, baseX: dx, baseY: dy };
+  document.documentElement.classList.add("is-dragging");
+  window.getSelection().removeAllRanges(); // clears anything already highlighted
   wordmark.setPointerCapture(event.pointerId); // keeps events coming even if the pointer leaves the text
 });
 
@@ -258,6 +260,7 @@ wordmark.addEventListener("pointermove", (event) => {
 
 function endDrag() {
   drag = null;
+  document.documentElement.classList.remove("is-dragging");
   wordmark.classList.remove("dragging");
 }
 wordmark.addEventListener("pointerup", endDrag);

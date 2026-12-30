@@ -134,8 +134,8 @@ body {
 
 .wordmark {
   position: absolute;
-  top: calc(100px);
-  left: 120px;
+  top: calc(10px);
+  left: 35px;
   color: #111;
   font-family: Helvetica, Arial, sans-serif;
   font-size: 16px;
@@ -152,6 +152,12 @@ body {
 
 .wordmark.dragging {
   cursor: grabbing;
+}
+
+.is-dragging,
+.is-dragging * {
+  -webkit-user-select: none; /* Safari still needs the prefix */
+  user-select: none;
 }
 
 .arrow:focus-visible,
