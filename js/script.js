@@ -118,8 +118,8 @@ function renderThumbs() {
 
 async function loadInfo() {
   try {
-    const response = await fetch("info.json");
-    if (!response.ok) throw new Error(`info.json returned ${response.status}`);
+    const response = await fetch("data/info.json");
+    if (!response.ok) throw new Error(`data/info.json returned ${response.status}`);
     const list = await response.json();
     info = new Map(list.map((entry) => [entry.photo, entry]));
   } catch (error) {
@@ -163,9 +163,9 @@ async function showImage(index) {
 
 async function loadImages() {
   try {
-    const response = await fetch("images.json");
+    const response = await fetch("data/images.json");
     if (!response.ok)
-      throw new Error(`images.json returned ${response.status}`);
+      throw new Error(`data/images.json returned ${response.status}`);
 
     const names = await response.json();
 
