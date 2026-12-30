@@ -58,6 +58,20 @@ article img.left   { margin-left: auto;    margin-right: auto; padding-left: 40p
 article img.center { margin-left: auto; margin-right: auto; }
 article img.right  { margin-left: auto; margin-right: 40; }
 
+.pair {
+  display: flex;
+  align-items: flex-start;   /* stops the browser stretching one photo to match the other's height */
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.pair img {
+  flex: 1 1 0;               /* each image takes an equal share of the row */
+  min-width: 0;              /* lets them shrink below their natural size */
+  width: auto;               /* overrides the 75% from article img */
+  margin: 0;                 /* overrides the 24px 40px margin */
+}
+
 h1 {
     font-size: 16px;
     margin: 0 0 4px;
