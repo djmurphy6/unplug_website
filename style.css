@@ -124,6 +124,13 @@ body {
   outline-offset: 3px;
 }
 
+.reorder {
+  text-decoration: none;
+  opacity: 30%;
+  font-size: 10px;
+  padding-bottom: 25px;
+}
+
 
 .wordmark {
   position: absolute;
